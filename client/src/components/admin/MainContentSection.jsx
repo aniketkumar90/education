@@ -1,5 +1,41 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState } from 'react';
 import RichContentEditor from './RichContentEditor';
+
+function escapeRegex(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function buildSearchRegex(findText, matchCase) {
+  if (!findText) return null;
+  const pattern = escapeRegex(findText).replace(/ /g, '[ \\u00a0]+');
+  return new RegExp(pattern, matchCase ? 'g' : 'gi');
+}
+
+function processHtmlTextNodes(html, regex, replaceText = null) {
+  if (!html || !regex) return { html: html || '', count: 0 };
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+  let count = 0;
+  let node;
+  while ((node = walker.nextNode())) {
+    const matches = node.nodeValue.match(regex);
+    if (matches && matches.length > 0) {
+      count += matches.length;
+      if (replaceText !== null) {
+        node.nodeValue = node.nodeValue.replace(regex, replaceText);
+      }
+    }
+  }
+  return { html: replaceText !== null ? doc.body.innerHTML : html, count };
+}
+
+function processPlainText(text, regex, replaceText = null) {
+  if (!text || !regex) return { text: text || '', count: 0 };
+  const matches = text.match(regex);
+  const count = matches ? matches.length : 0;
+  if (count === 0 || replaceText === null) return { text, count };
+  return { text: text.replace(regex, replaceText), count };
+}
 
 export default function MainContentSection({
   form,
@@ -8,6 +44,11 @@ export default function MainContentSection({
   onInsertContent,
 }) {
   const [isEditingSlug, setIsEditingSlug] = useState(false);
+  const [findValue, setFindValue] = useState('');
+  const [replaceValue, setReplaceValue] = useState('');
+  const [replaceScope, setReplaceScope] = useState('all'); // 'content' | 'all'
+  const [matchCase, setMatchCase] = useState(false);
+  const [replaceNotice, setReplaceNotice] = useState('');
 
   const cleanSlug = form.slug
     ? form.slug.replace(/^\/?blog\/?/i, '')
@@ -32,6 +73,44 @@ export default function MainContentSection({
     if (onInsertContent) {
       onInsertContent(snippet);
     }
+  };
+
+  const searchRegex = buildSearchRegex(findValue, matchCase);
+  const targetTextFields = ['title', 'excerpt', 'metaTitle', 'metaDescription', 'tags'];
+
+  const matchCount = (() => {
+    if (!searchRegex) return 0;
+    let total = processHtmlTextNodes(form.content, searchRegex).count;
+    if (replaceScope === 'all') {
+      for (const field of targetTextFields) {
+        total += processPlainText(form[field], searchRegex).count;
+      }
+    }
+    return total;
+  })();
+
+  const handleReplaceAll = () => {
+    if (!searchRegex || matchCount === 0 || typeof onChange !== 'function') return;
+
+    let totalReplaced = 0;
+    const contentRes = processHtmlTextNodes(form.content, searchRegex, replaceValue);
+    if (contentRes.count > 0) {
+      totalReplaced += contentRes.count;
+      onChange({ target: { name: 'content', value: contentRes.html } });
+    }
+
+    if (replaceScope === 'all') {
+      for (const field of targetTextFields) {
+        const res = processPlainText(form[field], searchRegex, replaceValue);
+        if (res.count > 0) {
+          totalReplaced += res.count;
+          onChange({ target: { name: field, value: res.text } });
+        }
+      }
+    }
+
+    setReplaceNotice(`Replaced ${totalReplaced} ${totalReplaced === 1 ? 'match' : 'matches'}`);
+    setTimeout(() => setReplaceNotice(''), 4000);
   };
 
   return (
@@ -91,8 +170,79 @@ export default function MainContentSection({
         </div>
       </div>
 
-      {/* 2. Middle Box: Blog Content with Floating Selection Toolbar */}
+      {/* 2. Middle Box: Find & Replace Bar + Blog Content Editor */}
       <div style={styles.card}>
+        <div style={styles.findReplaceBar}>
+          <div style={styles.findReplaceHeader}>
+            <span style={styles.findReplaceTitle}>🔁 Find &amp; Replace</span>
+            <div style={styles.findReplaceOptions}>
+              <select
+                value={replaceScope}
+                onChange={(e) => setReplaceScope(e.target.value)}
+                style={styles.scopeSelect}
+                title="Choose where to replace"
+              >
+                <option value="all">All Fields (Content + Title + SEO)</option>
+                <option value="content">Content Only</option>
+              </select>
+              <label style={styles.matchCaseLabel}>
+                <input
+                  type="checkbox"
+                  checked={matchCase}
+                  onChange={(e) => setMatchCase(e.target.checked)}
+                />
+                <span>Match case</span>
+              </label>
+              {findValue && (
+                <span
+                  style={{
+                    ...styles.matchBadge,
+                    background: matchCount > 0 ? '#dbeafe' : '#f1f5f9',
+                    color: matchCount > 0 ? '#1d4ed8' : '#64748b',
+                  }}
+                >
+                  {matchCount} {matchCount === 1 ? 'match' : 'matches'}
+                </span>
+              )}
+              {replaceNotice && (
+                <span style={styles.replaceSuccessBadge}>✓ {replaceNotice}</span>
+              )}
+            </div>
+          </div>
+
+          <div style={styles.findReplaceRow}>
+            <input
+              type="text"
+              value={findValue}
+              onChange={(e) => {
+                setFindValue(e.target.value);
+                setReplaceNotice('');
+              }}
+              placeholder="Find value (e.g. 5 November 2026)"
+              style={styles.findReplaceInput}
+            />
+            <input
+              type="text"
+              value={replaceValue}
+              onChange={(e) => setReplaceValue(e.target.value)}
+              placeholder="Replace with (e.g. 30 December 2026)"
+              style={styles.findReplaceInput}
+            />
+            <button
+              type="button"
+              onClick={handleReplaceAll}
+              disabled={!findValue || matchCount === 0}
+              style={{
+                ...styles.replaceBtn,
+                opacity: !findValue || matchCount === 0 ? 0.55 : 1,
+                cursor: !findValue || matchCount === 0 ? 'not-allowed' : 'pointer',
+              }}
+            >
+              Replace All
+            </button>
+          </div>
+        </div>
+
         <RichContentEditor
           value={form.content}
           onChange={onChange}
@@ -277,5 +427,90 @@ const styles = {
     color: 'var(--primary)',
     fontSize: 11.5,
     fontWeight: 600,
+  },
+  findReplaceBar: {
+    padding: '12px 16px',
+    background: '#f8fafc',
+    borderBottom: '1px solid var(--border)',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 10,
+  },
+  findReplaceHeader: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  findReplaceTitle: {
+    fontSize: 13,
+    fontWeight: 700,
+    color: '#1e293b',
+  },
+  findReplaceOptions: {
+    display: 'flex',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 10,
+  },
+  scopeSelect: {
+    padding: '4px 8px',
+    borderRadius: 6,
+    border: '1px solid var(--border)',
+    background: '#ffffff',
+    fontSize: 12,
+    color: '#334155',
+    outline: 'none',
+    cursor: 'pointer',
+  },
+  matchCaseLabel: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 5,
+    fontSize: 12,
+    color: '#475569',
+    cursor: 'pointer',
+  },
+  matchBadge: {
+    fontSize: 11.5,
+    fontWeight: 700,
+    padding: '2px 8px',
+    borderRadius: 12,
+  },
+  replaceSuccessBadge: {
+    fontSize: 11.5,
+    fontWeight: 700,
+    padding: '2px 8px',
+    borderRadius: 12,
+    background: '#dcfce7',
+    color: '#166534',
+  },
+  findReplaceRow: {
+    display: 'flex',
+    gap: 8,
+    flexWrap: 'wrap',
+    alignItems: 'center',
+  },
+  findReplaceInput: {
+    flex: '1 1 200px',
+    padding: '8px 12px',
+    border: '1.5px solid var(--border)',
+    borderRadius: 7,
+    fontSize: 13,
+    fontFamily: 'var(--font)',
+    outline: 'none',
+    color: 'var(--text)',
+    background: '#ffffff',
+  },
+  replaceBtn: {
+    padding: '8px 16px',
+    borderRadius: 7,
+    border: 'none',
+    background: 'var(--primary)',
+    color: '#ffffff',
+    fontSize: 13,
+    fontWeight: 600,
+    whiteSpace: 'nowrap',
   },
 };
