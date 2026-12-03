@@ -355,6 +355,7 @@ const styles = {
     fontFamily: 'var(--font)',
     outline: 'none',
     color: 'var(--text)',
+    boxSizing: 'border-box',
   },
   contentHeader: {
     display: 'flex',
@@ -494,6 +495,9 @@ const styles = {
   },
   findReplaceInput: {
     flex: '1 1 200px',
+    minWidth: 0,
+    width: '100%',
+    boxSizing: 'border-box',
     padding: '8px 12px',
     border: '1.5px solid var(--border)',
     borderRadius: 7,
