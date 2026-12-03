@@ -849,6 +849,7 @@ app.get('/robots.txt', (req, res) => {
 Allow: /
 Allow: /blog-cover/
 Allow: /blogs/*/cover
+Allow: /api/blogs
 Allow: /api/blogs/*/cover
 Allow: /sitemap.xml
 Allow: /rss.xml
