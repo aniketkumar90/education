@@ -56,7 +56,7 @@ app.use(
       callback(new Error(`CORS error: Origin ${origin} is not allowed`));
     },
     credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
   })
 );
@@ -146,6 +146,7 @@ const ensureDbConnected = async (req, res, next) => {
 const userRoutes = require('./routes/userRoutes');
 const blogRoutes = require('./routes/blogRoutes');
 const inquiryRoutes = require('./routes/inquiryRoutes');
+const solverConnectorRoutes = require('./routes/solverConnectorRoutes');
 
 app.use('/api/auth', ensureDbConnected, userRoutes);
 app.use('/auth', ensureDbConnected, userRoutes);
@@ -155,6 +156,9 @@ app.use('/blogs', ensureDbConnected, blogRoutes);
 
 app.use('/api/inquiries', ensureDbConnected, inquiryRoutes);
 app.use('/inquiries', ensureDbConnected, inquiryRoutes);
+
+app.use('/api/solver-connector/v1', ensureDbConnected, solverConnectorRoutes);
+app.use('/solver-connector/v1', ensureDbConnected, solverConnectorRoutes);
 
 // 3.4 301 Permanent Redirects for legacy/changed URLs
 app.get([
