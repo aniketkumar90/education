@@ -76,9 +76,9 @@ router.get('/identity', (req, res) => {
 router.get('/pages', async (req, res, next) => {
   try {
     const blogs = await Blog.find({})
-      .select('title slug status metaTitle metaDescription focusKeyword category publishDate updatedDate updatedAt')
+      .select('title slug status metaTitle metaDescription focusKeyword category publishDate updatedDate updatedAt views')
       .sort({ updatedDate: -1, updatedAt: -1 })
-      .limit(100)
+      .limit(500)
       .lean();
     res.json({ items: blogs.map(serializeBlog) });
   } catch (err) {
