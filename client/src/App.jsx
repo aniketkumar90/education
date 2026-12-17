@@ -9,6 +9,9 @@ import BlogDetail from './pages/BlogDetail';
 import Login from './pages/Login';
 import Admin from './pages/Admin';
 import PrivacyPolicy from './pages/PrivacyPolicy';
+import Disclaimer from './pages/Disclaimer';
+import CounsellingModal from './components/CounsellingModal';
+import MobileStickyBar from './components/MobileStickyBar';
 import ErrorBoundary from './components/ErrorBoundary';
 
 function ScrollToTop() {
@@ -40,6 +43,7 @@ function AppContent({ user, setUser, authLoading }) {
           <Route path="/blog/:id" element={<BlogDetail />} />
           <Route path="/blogs/:id" element={<BlogDetail />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/disclaimer" element={<Disclaimer />} />
           <Route path="/login" element={<Login user={user} setUser={setUser} />} />
           <Route
             path="/admin"
@@ -62,6 +66,8 @@ function AppContent({ user, setUser, authLoading }) {
         </Routes>
       </div>
       {!isAdminRoute && <Footer />}
+      {!isAdminRoute && <CounsellingModal />}
+      {!isAdminRoute && <MobileStickyBar />}
     </div>
   );
 }

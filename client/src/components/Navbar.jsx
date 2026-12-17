@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { openCounsellingModal } from './CounsellingModal';
 
 export default function Navbar({ user, setUser }) {
   const [searchQuery, setSearchQuery] = useState('');
@@ -116,6 +117,16 @@ export default function Navbar({ user, setUser }) {
           </Link>
 
           {/* Courses */}
+          <button
+            type="button"
+            style={styles.mobileCounsellingBtn}
+            onClick={() => {
+              setMenuOpen(false);
+              openCounsellingModal({ source: 'Mobile Menu Counselling' });
+            }}
+          >
+            🎓 Book Free Counselling →
+          </button>
           <Link
             to="/?category=Courses"
             style={{
@@ -194,6 +205,16 @@ export default function Navbar({ user, setUser }) {
             )}
           </div>
 
+          {/* Free Counselling CTA Button */}
+          <button
+            type="button"
+            className="nav-counselling-btn"
+            style={styles.counsellingBtn}
+            onClick={() => openCounsellingModal({ source: 'Navbar Free Counselling' })}
+          >
+            <span>🎓 Free Counselling</span>
+          </button>
+
           {/* Explore Courses Button */}
           <Link to="/?category=Courses" className="nav-explore-btn" style={styles.exploreBtn}>
             <span>Explore Courses</span>
@@ -249,6 +270,16 @@ export default function Navbar({ user, setUser }) {
           <Link to="/blogs" style={styles.mobileLink} onClick={() => setMenuOpen(false)}>
             Blog
           </Link>
+          <button
+            type="button"
+            style={styles.mobileCounsellingBtn}
+            onClick={() => {
+              setMenuOpen(false);
+              openCounsellingModal({ source: 'Mobile Menu Counselling' });
+            }}
+          >
+            🎓 Book Free Counselling →
+          </button>
           <Link
             to="/?category=Courses"
             style={{ ...styles.mobileLink, color: '#bc8f8f', fontWeight: 700 }}
@@ -413,6 +444,35 @@ const styles = {
     padding: '6px 14px',
     fontSize: 13,
     fontWeight: 600,
+    cursor: 'pointer',
+  },
+  counsellingBtn: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 6,
+    background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
+    color: '#ffffff',
+    fontSize: 13.5,
+    fontWeight: 700,
+    padding: '9px 16px',
+    borderRadius: 24,
+    border: 'none',
+    cursor: 'pointer',
+    boxShadow: '0 4px 12px rgba(37, 99, 235, 0.28)',
+    transition: 'all 0.2s ease',
+    whiteSpace: 'nowrap',
+  },
+  mobileCounsellingBtn: {
+    marginTop: 10,
+    marginBottom: 4,
+    background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
+    color: '#ffffff',
+    border: 'none',
+    borderRadius: 10,
+    padding: '11px 14px',
+    fontSize: 14.5,
+    fontWeight: 700,
+    textAlign: 'center',
     cursor: 'pointer',
   },
   exploreBtn: {

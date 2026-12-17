@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
+import { openCounsellingModal } from './CounsellingModal';
 
 export default function Hero() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -69,6 +70,26 @@ export default function Hero() {
               Search
             </button>
           </form>
+
+          {/* Primary Counselling CTA + Trust Strip */}
+          <div style={styles.ctaRow}>
+            <button
+              type="button"
+              onClick={() => openCounsellingModal({ source: 'Hero Free Counselling CTA' })}
+              style={styles.counsellingCta}
+            >
+              🎓 Book Free 1-on-1 Counselling →
+            </button>
+            <Link to="/blogs?category=Courses" style={styles.secondaryCta}>
+              Explore 100+ Courses
+            </Link>
+          </div>
+
+          <div style={styles.trustStrip}>
+            <span>✓ UGC-DEB Verified Guides</span>
+            <span>✓ 100+ Universities</span>
+            <span>✓ 100% Free Career Support</span>
+          </div>
         </div>
 
         {/* ── Floating Handwritten Annotation pointing to background books ─── */}
@@ -198,6 +219,43 @@ const styles = {
     flexShrink: 0,
     boxShadow: '0 2px 8px rgba(188, 143, 143, 0.35)',
     transition: 'all 0.2s ease',
+  },
+  ctaRow: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: 12,
+    marginTop: 18,
+  },
+  counsellingCta: {
+    background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
+    color: '#ffffff',
+    border: 'none',
+    borderRadius: 9999,
+    padding: '11px 22px',
+    fontSize: 14,
+    fontWeight: 700,
+    cursor: 'pointer',
+    boxShadow: '0 8px 20px rgba(37, 99, 235, 0.28)',
+  },
+  secondaryCta: {
+    background: '#ffffff',
+    color: '#0e233d',
+    border: '1.5px solid #cbd5e1',
+    borderRadius: 9999,
+    padding: '10px 18px',
+    fontSize: 13.5,
+    fontWeight: 700,
+    textDecoration: 'none',
+  },
+  trustStrip: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: 14,
+    marginTop: 16,
+    fontSize: 12.5,
+    fontWeight: 600,
+    color: '#334155',
   },
   handwrittenWrap: {
     position: 'absolute',

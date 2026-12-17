@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { getImageUrl } from '../api/api';
+import { openCounsellingModal } from '../components/CounsellingModal';
 
 const formatDate = (d) =>
   new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -567,10 +568,45 @@ export default function BlogDetail() {
     });
     document.head.appendChild(schema);
 
+    // 6b. JSON-LD FAQPage Schema (auto-extracted from Q:/Ans: pairs for Google Rich Snippets)
+    const existingFaqSchema = document.getElementById('blog-faq-schema');
+    if (existingFaqSchema) existingFaqSchema.remove();
+    if (blog.content) {
+      const faqPairs = [];
+      const docTmp = new DOMParser().parseFromString(blog.content, 'text/html');
+      docTmp.querySelectorAll('p').forEach((p) => {
+        const txt = (p.textContent || '').replace(/\s+/g, ' ').trim();
+        const m = txt.match(/^Q:\s*(.+?)\s*Ans\s*:\s*(.+)$/i);
+        if (m && m[1] && m[2]) {
+          faqPairs.push({
+            '@type': 'Question',
+            name: m[1].trim(),
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: m[2].trim(),
+            },
+          });
+        }
+      });
+      if (faqPairs.length > 0) {
+        const faqSchema = document.createElement('script');
+        faqSchema.type = 'application/ld+json';
+        faqSchema.id = 'blog-faq-schema';
+        faqSchema.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faqPairs.slice(0, 15),
+        });
+        document.head.appendChild(faqSchema);
+      }
+    }
+
     // 7. Cleanup on unmount
     return () => {
       const s = document.getElementById('blog-article-schema');
       if (s) s.remove();
+      const fs = document.getElementById('blog-faq-schema');
+      if (fs) fs.remove();
     };
   }, [blog]);
 
@@ -676,25 +712,46 @@ export default function BlogDetail() {
                 const displayDate = isUpdated ? modDate : pubDate;
 
                 return (
-                  <div className="blog-byline-row" style={styles.bylineRow}>
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="#64748b"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      style={{ marginRight: 2, flexShrink: 0 }}
+                  <div className="blog-byline-row" style={{ ...styles.bylineRow, flexWrap: 'wrap', gap: '10px 14px' }}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontWeight: 600, color: '#334155' }}>
+                      By <span itemProp="author">{blog.authorName || 'Aniket Kumar'}</span>
+                      <span style={{ fontWeight: 400, color: '#64748b' }}>· Distance Education Research Desk</span>
+                    </span>
+                    <span style={{ color: '#cbd5e1' }}>|</span>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#64748b"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        style={{ marginRight: 2, flexShrink: 0 }}
+                      >
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                      </svg>
+                      {isUpdated ? 'Updated' : 'Published'}: <time dateTime={new Date(displayDate).toISOString()} itemProp="datePublished">{formatDate(displayDate)}</time>
+                    </span>
+                    <span
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 4,
+                        backgroundColor: '#ecfdf5',
+                        color: '#047857',
+                        border: '1px solid #a7f3d0',
+                        borderRadius: 999,
+                        padding: '2px 10px',
+                        fontSize: 12,
+                        fontWeight: 600,
+                      }}
                     >
-                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                      <line x1="16" y1="2" x2="16" y2="6"></line>
-                      <line x1="8" y1="2" x2="8" y2="6"></line>
-                      <line x1="3" y1="10" x2="21" y2="10"></line>
-                    </svg>
-                    <span>
-                      Published: <time dateTime={new Date(displayDate).toISOString()} itemProp="datePublished">{formatDate(displayDate)}</time>
+                      ✓ Fact-Checked &amp; UGC-DEB Verified
                     </span>
                   </div>
                 );
@@ -724,6 +781,25 @@ export default function BlogDetail() {
 
             {/* 2. In-Article Exact Application Form (matching user screenshot) */}
             <div id="in-article-form" style={{ width: '100%', margin: '24px 0 30px 0' }}>
+              <div style={{
+                background: 'linear-gradient(90deg, #eff6ff 0%, #f8fafc 100%)',
+                border: '1px solid #bfdbfe',
+                borderRadius: 12,
+                padding: '12px 16px',
+                marginBottom: 14,
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 10,
+              }}>
+                <span style={{ fontSize: 13.5, fontWeight: 700, color: '#0e233d' }}>
+                  🎓 Confused about fees, eligibility, or ABC/DEB-ID? Get a Free 1-on-1 Expert Callback
+                </span>
+                <span style={{ fontSize: 11.5, fontWeight: 700, color: '#1d4ed8', background: '#dbeafe', padding: '3px 10px', borderRadius: 999 }}>
+                  100% Free Guidance
+                </span>
+              </div>
               <ApplicationFormCard
                 appForm={appForm}
                 handleAppChange={handleAppChange}
@@ -746,6 +822,48 @@ export default function BlogDetail() {
                 }}
               />
             )}
+
+            {/* 4. Bottom Free Counselling Callout */}
+            <div style={{
+              marginTop: 28,
+              background: 'linear-gradient(135deg, #0e233d 0%, #1e3a8a 100%)',
+              color: '#ffffff',
+              borderRadius: 16,
+              padding: '22px 24px',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 16,
+            }}>
+              <div style={{ maxWidth: 460 }}>
+                <div style={{ fontSize: 11.5, fontWeight: 700, color: '#93c5fd', marginBottom: 4 }}>
+                  FREE ADMISSION &amp; FEE COMPARISON
+                </div>
+                <div style={{ fontSize: 18, fontWeight: 800, marginBottom: 4 }}>
+                  Want help shortlisting UGC-DEB approved universities?
+                </div>
+                <div style={{ fontSize: 13, color: '#cbd5e1' }}>
+                  Talk to our counsellor for free guidance on eligibility, fees, and official verification.
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => openCounsellingModal({ source: `Blog Bottom CTA: ${blog.slug || ''}` })}
+                style={{
+                  background: '#f59e0b',
+                  color: '#0f172a',
+                  border: 'none',
+                  borderRadius: 10,
+                  padding: '11px 20px',
+                  fontSize: 14,
+                  fontWeight: 800,
+                  cursor: 'pointer',
+                }}
+              >
+                Book Free Counselling →
+              </button>
+            </div>
 
 
           </article>

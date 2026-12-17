@@ -69,6 +69,7 @@ export default function BlogCard({ blog, index = 0 }) {
             style={styles.cardImg}
             loading={index < 3 ? 'eager' : 'lazy'}
           />
+          <span style={styles.yearTag}>2026 Guide</span>
         </div>
       </Link>
 
@@ -112,16 +113,17 @@ export default function BlogCard({ blog, index = 0 }) {
             </span>
           </div>
 
-          {/* Arrow on Right */}
+          {/* Read CTA on Right */}
           <Link to={blogLink} style={styles.arrowLink} aria-label="Read article">
+            <span style={styles.readMoreText}>Read Fees &amp; Scope</span>
             <svg
               className="blog-card-arrow"
-              width="16"
-              height="16"
+              width="15"
+              height="15"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="#bc8f8f"
-              strokeWidth="2.3"
+              stroke="#2563eb"
+              strokeWidth="2.4"
               strokeLinecap="round"
               strokeLinejoin="round"
             >
@@ -165,6 +167,18 @@ const styles = {
     objectFit: 'cover',
     display: 'block',
     transition: 'transform 0.4s ease',
+  },
+  yearTag: {
+    position: 'absolute',
+    top: 10,
+    right: 10,
+    background: 'rgba(14, 35, 61, 0.84)',
+    color: '#ffffff',
+    fontSize: 11,
+    fontWeight: 700,
+    padding: '4px 10px',
+    borderRadius: 9999,
+    backdropFilter: 'blur(4px)',
   },
   body: {
     padding: '18px 20px 16px',
@@ -232,10 +246,15 @@ const styles = {
     fontWeight: 500,
   },
   arrowLink: {
-    display: 'flex',
+    display: 'inline-flex',
     alignItems: 'center',
-    justifyContent: 'center',
+    gap: 5,
     textDecoration: 'none',
     transition: 'transform 0.2s ease',
+  },
+  readMoreText: {
+    fontSize: 12.5,
+    fontWeight: 700,
+    color: '#2563eb',
   },
 };

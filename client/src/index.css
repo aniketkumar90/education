@@ -1570,5 +1570,71 @@ img {
   .nav-explore-btn {
     display: none !important;
   }
+  .nav-counselling-btn {
+    padding: 7px 12px !important;
+    font-size: 12px !important;
+  }
+}
+
+/* ── Education UI Hover & Mobile Sticky Counselling Bar ── */
+.uni-strip-pill:hover {
+  border-color: #2563eb !important;
+  color: #1d4ed8 !important;
+  background: #eff6ff !important;
+}
+.edu-stream-card:hover {
+  border-color: #2563eb !important;
+  background: #eff6ff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.12);
+}
+.mobile-sticky-cta-bar {
+  display: none;
+}
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 64px;
+  }
+  .mobile-sticky-cta-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1200;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid #e2e8f0;
+    box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
+  }
+  .mobile-sticky-primary {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .mobile-sticky-secondary {
+    background: #f1f5f9;
+    color: #0e233d;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 11px 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+  }
 }
 

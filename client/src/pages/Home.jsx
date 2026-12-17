@@ -1,7 +1,10 @@
 import { useEffect } from 'react';
 import Hero from '../components/Hero';
+import TopUniversitiesStrip from '../components/TopUniversitiesStrip';
+import EducationExplorer from '../components/EducationExplorer';
 import BlogGrid from '../components/BlogGrid';
 import Sidebar from '../components/Sidebar';
+import TrustStatsSection from '../components/TrustStatsSection';
 
 export default function Home() {
   useEffect(() => {
@@ -17,10 +20,16 @@ export default function Home() {
 
   return (
     <div style={styles.page}>
-      {/* ── 1. Hero Section (Home banner jo abhi hai vhi rahega) ─── */}
+      {/* ── 1. Hero Section ─── */}
       <Hero />
 
-      {/* ── 2. Blog Grid + Sidebar (Clean 2-column layout with categories & pagination) ─── */}
+      {/* ── 2. Popular UGC-DEB Universities Strip ─── */}
+      <TopUniversitiesStrip />
+
+      {/* ── 3. Degree Stream Explorer & Course Matcher ─── */}
+      <EducationExplorer />
+
+      {/* ── 4. Blog Grid + Sidebar (Clean 2-column layout with categories & pagination) ─── */}
       <main style={styles.main}>
         <div className="container main-two-col">
           <div>
@@ -31,6 +40,9 @@ export default function Home() {
           </div>
         </div>
       </main>
+
+      {/* ── 5. Trust & Free Counselling Banner ─── */}
+      <TrustStatsSection />
     </div>
   );
 }

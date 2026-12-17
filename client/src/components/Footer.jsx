@@ -138,7 +138,10 @@ export default function Footer() {
         {/* ── Short Educational Disclaimer (Small Font) ── */}
         <div style={styles.disclaimerContainer}>
           <p style={styles.disclaimerText}>
-            <span style={styles.disclaimerTag}>Disclaimer:</span> We run an educational blog for informational guidance and do not claim 100% official accuracy. For verified and official details, please check the respective university&apos;s official website.
+            <span style={styles.disclaimerTag}>Disclaimer:</span> We run an educational blog for informational guidance and do not claim 100% official accuracy. For verified and official details, please check the respective university&apos;s official website.{' '}
+            <Link to="/disclaimer" style={{ color: '#60a5fa', textDecoration: 'underline', fontWeight: 600 }}>
+              Read more...
+            </Link>
           </p>
         </div>
 
