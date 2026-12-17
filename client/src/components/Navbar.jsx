@@ -179,7 +179,7 @@ export default function Navbar({ user, setUser }) {
 
             {/* Expandable Search Dropdown */}
             {isSearchOpen && (
-              <form onSubmit={handleSearch} style={styles.searchDropdown}>
+              <form onSubmit={handleSearch} className="nav-search-dropdown" style={styles.searchDropdown}>
                 <input
                   ref={inputRef}
                   type="text"
