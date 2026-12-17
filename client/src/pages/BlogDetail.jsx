@@ -468,7 +468,7 @@ export default function BlogDetail() {
     const description = blog.metaDescription || blog.excerpt || '';
     const publishDate = blog.publishDate || blog.createdAt;
     const modifiedDate = blog.updatedDate || blog.updatedAt || publishDate;
-    const authorName = blog.authorName || 'DLEducationConnect';
+    const authorName = 'DLEducationConnect';
     const keywords = Array.isArray(blog.tags) ? blog.tags.join(', ') : (blog.focusKeyword || '');
 
     // Helper to set or create a meta tag
@@ -713,11 +713,6 @@ export default function BlogDetail() {
 
                 return (
                   <div className="blog-byline-row" style={{ ...styles.bylineRow, flexWrap: 'wrap', gap: '10px 14px' }}>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontWeight: 600, color: '#334155' }}>
-                      By <span itemProp="author">{blog.authorName || 'Aniket Kumar'}</span>
-                      <span style={{ fontWeight: 400, color: '#64748b' }}>· Distance Education Research Desk</span>
-                    </span>
-                    <span style={{ color: '#cbd5e1' }}>|</span>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
                       <svg
                         width="14"
