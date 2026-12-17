@@ -106,7 +106,6 @@ export default function CounsellingModal() {
 
         {/* Left Blue Info Panel */}
         <div className="counselling-split-left" style={styles.leftPanel}>
-          <span style={styles.pill}>Free Guidance 2026</span>
           <h2 style={styles.title}>Get Free Admission Guidance</h2>
           <p style={styles.subtitle}>
             Compare fees, eligibility and last dates. Our counsellor will call you within 24 hours.
@@ -261,17 +260,6 @@ const styles = {
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'center',
-  },
-  pill: {
-    display: 'inline-block',
-    alignSelf: 'flex-start',
-    background: 'rgba(255, 255, 255, 0.18)',
-    border: '1px solid rgba(255, 255, 255, 0.3)',
-    borderRadius: 9999,
-    padding: '5px 14px',
-    fontSize: 12,
-    fontWeight: 600,
-    marginBottom: 16,
   },
   title: {
     fontSize: 26,
