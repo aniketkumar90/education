@@ -1591,6 +1591,14 @@ img {
 .mobile-sticky-cta-bar {
   display: none;
 }
+@media (max-width: 680px) {
+  .counselling-split-modal {
+    grid-template-columns: 1fr !important;
+  }
+  .counselling-split-left {
+    padding: 22px 20px !important;
+  }
+}
 @media (max-width: 768px) {
   body {
     padding-bottom: 64px;

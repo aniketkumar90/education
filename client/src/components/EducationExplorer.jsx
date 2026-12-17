@@ -78,29 +78,29 @@ export default function EducationExplorer() {
         {/* ── 2. Interactive Course & Free Counselling Finder ── */}
         <div style={styles.finderCard}>
           <div style={styles.finderLeft}>
-            <span style={styles.finderBadge}>✨ 30-SECOND COURSE MATCHER</span>
-            <h3 style={styles.finderTitle}>Not sure which university or degree fits you best?</h3>
+            <span style={styles.finderBadge}>COURSE MATCHER</span>
+            <h3 style={styles.finderTitle}>Find the Right Course for You</h3>
             <p style={styles.finderDesc}>
-              Select your current qualification and career goal to get a recommended distance/online track and a free 1-on-1 counselling callback.
+              Pick your qualification and interest to get a free 1-on-1 counselling call.
             </p>
           </div>
 
           <div style={styles.finderRight}>
             <div style={styles.finderControls}>
               <div style={styles.controlGroup}>
-                <label style={styles.controlLabel}>1. Your Qualification</label>
+                <label style={styles.controlLabel}>Qualification</label>
                 <select
                   value={qualification}
                   onChange={(e) => setQualification(e.target.value)}
                   style={styles.select}
                 >
-                  <option value="12th Pass">12th Pass / Equivalent</option>
-                  <option value="Graduate">Graduate (BA / BCom / BSc / BBA)</option>
+                  <option value="12th Pass">12th Pass</option>
+                  <option value="Graduate">Graduate</option>
                   <option value="Working Professional">Working Professional</option>
                 </select>
               </div>
               <div style={styles.controlGroup}>
-                <label style={styles.controlLabel}>2. Career Interest</label>
+                <label style={styles.controlLabel}>Interest</label>
                 <select
                   value={goal}
                   onChange={(e) => setGoal(e.target.value)}

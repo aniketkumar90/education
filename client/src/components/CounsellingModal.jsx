@@ -21,10 +21,10 @@ export default function CounsellingModal() {
     name: '',
     phone: '',
     email: '',
-    studyMode: 'Online / Distance',
+    studyMode: '',
     course: '',
     subCourse: '',
-    admissionPlanning: '2026 Session',
+    admissionPlanning: '',
   });
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -98,130 +98,111 @@ export default function CounsellingModal() {
   };
 
   return (
-    <div style={styles.backdrop} onClick={() => setIsOpen(false)} role="dialog" aria-modal="true" aria-label="Free Counselling Form">
-      <div style={styles.modal} onClick={(e) => e.stopPropagation()}>
-        <button type="button" onClick={() => setIsOpen(false)} style={styles.closeBtn} aria-label="Close counselling modal">
+    <div style={styles.backdrop} onClick={() => setIsOpen(false)} role="dialog" aria-modal="true" aria-label="Free Admission Guidance">
+      <div className="counselling-split-modal" style={styles.modal} onClick={(e) => e.stopPropagation()}>
+        <button type="button" onClick={() => setIsOpen(false)} style={styles.closeBtn} aria-label="Close modal">
           ✕
         </button>
 
-        {/* Top Education Header */}
-        <div style={styles.header}>
-          <span style={styles.pill}>🎓 100% Free Career Support</span>
-          <h2 style={styles.title}>Book Your Free 1-on-1 Counselling</h2>
+        {/* Left Blue Info Panel */}
+        <div className="counselling-split-left" style={styles.leftPanel}>
+          <span style={styles.pill}>Free Guidance 2026</span>
+          <h2 style={styles.title}>Get Free Admission Guidance</h2>
           <p style={styles.subtitle}>
-            Get unbiased guidance on UGC-DEB approved universities, fee comparisons, eligibility &amp; ABC/DEB-ID steps.
+            Compare fees, eligibility and last dates. Our counsellor will call you within 24 hours.
           </p>
-          <div style={styles.trustRow}>
-            <span>✓ Zero Counselling Fee</span>
-            <span>✓ 100+ Universities</span>
-            <span>✓ No Spam Calls</span>
-          </div>
+          <ul style={styles.checkList}>
+            <li style={styles.checkItem}>✓ UGC-DEB approved universities only</li>
+            <li style={styles.checkItem}>✓ Free, no-obligation guidance</li>
+            <li style={styles.checkItem}>✓ Help with documents and admission</li>
+          </ul>
         </div>
 
-        {/* Body */}
-        <div style={styles.body}>
+        {/* Right Clean Form Panel */}
+        <div style={styles.rightPanel}>
           {submitted ? (
             <div style={styles.successBox}>
               <div style={styles.successIcon}>✓</div>
-              <h3 style={styles.successTitle}>Counselling Request Received!</h3>
+              <h3 style={styles.successTitle}>Request Submitted!</h3>
               <p style={styles.successText}>
-                Thank you, <strong>{form.name}</strong>! Our education counsellor will reach out to you shortly on <strong>{form.phone}</strong>.
+                Thank you, <strong>{form.name}</strong>. Our counsellor will call you on <strong>{form.phone}</strong> within 24 hours.
               </p>
-              <button
-                type="button"
-                onClick={() => setIsOpen(false)}
-                style={styles.submitBtn}
-              >
-                Continue Exploring Courses
+              <button type="button" onClick={() => setIsOpen(false)} style={styles.submitBtn}>
+                Done
               </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} style={styles.form}>
               {errorMsg && <div style={styles.errorBox}>{errorMsg}</div>}
 
-              <div style={styles.row2}>
-                <div style={styles.field}>
-                  <label style={styles.label}>Full Name *</label>
-                  <input
-                    type="text"
-                    name="name"
-                    value={form.name}
-                    onChange={handleChange}
-                    placeholder="e.g. Rahul Sharma"
-                    required
-                    style={styles.input}
-                  />
-                </div>
-                <div style={styles.field}>
-                  <label style={styles.label}>Phone / WhatsApp *</label>
-                  <input
-                    type="tel"
-                    name="phone"
-                    value={form.phone}
-                    onChange={handleChange}
-                    placeholder="10-digit mobile number"
-                    required
-                    style={styles.input}
-                  />
-                </div>
+              <input
+                type="text"
+                name="name"
+                value={form.name}
+                onChange={handleChange}
+                placeholder="YOUR NAME"
+                required
+                style={styles.input}
+                aria-label="Your Name"
+              />
+
+              <div style={styles.phoneGroup}>
+                <span style={styles.phonePrefix}>IN +91</span>
+                <input
+                  type="tel"
+                  name="phone"
+                  value={form.phone}
+                  onChange={handleChange}
+                  placeholder="YOUR PHONE"
+                  required
+                  style={styles.phoneInput}
+                  aria-label="Your Phone"
+                />
               </div>
 
-              <div style={styles.row2}>
-                <div style={styles.field}>
-                  <label style={styles.label}>Email Address</label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={form.email}
-                    onChange={handleChange}
-                    placeholder="you@example.com"
-                    style={styles.input}
-                  />
-                </div>
-                <div style={styles.field}>
-                  <label style={styles.label}>Preferred Study Mode</label>
-                  <select name="studyMode" value={form.studyMode} onChange={handleChange} style={styles.input}>
-                    <option value="Online / Distance">Online / Distance (ODL)</option>
-                    <option value="Online Degree">100% Online Degree</option>
-                    <option value="Distance Learning">Distance Learning (ODL)</option>
-                    <option value="Not Sure">Not Sure — Need Advice</option>
-                  </select>
-                </div>
-              </div>
+              <input
+                type="email"
+                name="email"
+                value={form.email}
+                onChange={handleChange}
+                placeholder="YOUR EMAIL ID"
+                style={styles.input}
+                aria-label="Your Email ID"
+              />
 
-              <div style={styles.row2}>
-                <div style={styles.field}>
-                  <label style={styles.label}>Course Stream</label>
-                  <select name="course" value={form.course} onChange={handleChange} style={styles.input}>
-                    <option value="">Select Course Stream</option>
-                    {Object.keys(SPECIALIZATIONS).map((c) => (
-                      <option key={c} value={c}>{c}</option>
-                    ))}
-                  </select>
-                </div>
-                <div style={styles.field}>
-                  <label style={styles.label}>Specialization</label>
-                  <select
-                    name="subCourse"
-                    value={form.subCourse}
-                    onChange={handleChange}
-                    disabled={!form.course}
-                    style={styles.input}
-                  >
-                    <option value="">{form.course ? 'Select Specialization' : 'Select Stream First'}</option>
-                    {(SPECIALIZATIONS[form.course] || []).map((s) => (
-                      <option key={s} value={s}>{s}</option>
-                    ))}
-                  </select>
-                </div>
-              </div>
+              <select name="studyMode" value={form.studyMode} onChange={handleChange} style={styles.select} aria-label="Preferred Study Mode">
+                <option value="">PREFERRED STUDY MODE</option>
+                <option value="Online Degree">Online Degree</option>
+                <option value="Distance Learning (ODL)">Distance Learning (ODL)</option>
+                <option value="Not Sure">Not Sure — Need Advice</option>
+              </select>
+
+              <select name="course" value={form.course} onChange={handleChange} style={styles.select} aria-label="Select Course">
+                <option value="">SELECT COURSE</option>
+                {Object.keys(SPECIALIZATIONS).map((c) => (
+                  <option key={c} value={c}>{c}</option>
+                ))}
+              </select>
+
+              {form.course && (
+                <select name="subCourse" value={form.subCourse} onChange={handleChange} style={styles.select} aria-label="Select Specialization">
+                  <option value="">SELECT SPECIALIZATION</option>
+                  {(SPECIALIZATIONS[form.course] || []).map((s) => (
+                    <option key={s} value={s}>{s}</option>
+                  ))}
+                </select>
+              )}
+
+              <select name="admissionPlanning" value={form.admissionPlanning} onChange={handleChange} style={styles.select} aria-label="Admission Planning">
+                <option value="">ADMISSION PLANNING</option>
+                <option value="Immediate (This Month)">Immediate (This Month)</option>
+                <option value="2026 Session">2026 Session</option>
+                <option value="Just Exploring">Just Exploring</option>
+              </select>
 
               <button type="submit" disabled={submitting} style={styles.submitBtn}>
-                {submitting ? 'Submitting Request...' : 'Get Free Expert Callback →'}
+                {submitting ? 'Submitting...' : 'Submit'}
               </button>
-              <p style={styles.note}>
-                By submitting, you request free educational guidance. Always verify official dates &amp; fees on the university website.
-              </p>
             </form>
           )}
         </div>
@@ -244,119 +225,153 @@ const styles = {
   },
   modal: {
     width: '100%',
-    maxWidth: 540,
+    maxWidth: 780,
     maxHeight: '92vh',
     overflowY: 'auto',
     background: '#ffffff',
-    borderRadius: 18,
-    boxShadow: '0 25px 50px -12px rgba(15, 23, 42, 0.35)',
+    borderRadius: 16,
+    boxShadow: '0 25px 50px -12px rgba(15, 23, 42, 0.38)',
     position: 'relative',
+    display: 'grid',
+    gridTemplateColumns: '1fr 1.05fr',
   },
   closeBtn: {
     position: 'absolute',
-    top: 14,
-    right: 14,
+    top: 12,
+    right: 12,
     width: 32,
     height: 32,
     borderRadius: '50%',
-    border: 'none',
-    background: 'rgba(255, 255, 255, 0.2)',
-    color: '#ffffff',
-    fontSize: 15,
+    border: '1px solid #e2e8f0',
+    background: '#ffffff',
+    color: '#0f172a',
+    fontSize: 14,
     fontWeight: 700,
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
     cursor: 'pointer',
-    zIndex: 2,
+    boxShadow: '0 2px 8px rgba(15, 23, 42, 0.12)',
+    zIndex: 3,
   },
-  header: {
-    background: 'linear-gradient(135deg, #0e233d 0%, #1d4ed8 100%)',
+  leftPanel: {
+    background: 'linear-gradient(155deg, #1d4ed8 0%, #1e40af 100%)',
     color: '#ffffff',
-    padding: '24px 24px 20px',
+    padding: '36px 28px',
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'center',
   },
   pill: {
     display: 'inline-block',
-    background: 'rgba(255, 255, 255, 0.16)',
-    border: '1px solid rgba(255, 255, 255, 0.28)',
+    alignSelf: 'flex-start',
+    background: 'rgba(255, 255, 255, 0.18)',
+    border: '1px solid rgba(255, 255, 255, 0.3)',
     borderRadius: 9999,
-    padding: '4px 12px',
-    fontSize: 11.5,
-    fontWeight: 700,
-    marginBottom: 10,
+    padding: '5px 14px',
+    fontSize: 12,
+    fontWeight: 600,
+    marginBottom: 16,
   },
   title: {
-    fontSize: 21,
+    fontSize: 26,
     fontWeight: 800,
-    lineHeight: 1.25,
-    marginBottom: 6,
+    lineHeight: 1.22,
+    marginBottom: 12,
     color: '#ffffff',
   },
   subtitle: {
-    fontSize: 13.5,
+    fontSize: 14,
     color: '#dbeafe',
-    lineHeight: 1.5,
-    marginBottom: 12,
+    lineHeight: 1.6,
+    marginBottom: 22,
   },
-  trustRow: {
+  checkList: {
+    listStyle: 'none',
+    padding: 0,
+    margin: 0,
     display: 'flex',
-    flexWrap: 'wrap',
-    gap: 12,
-    fontSize: 12,
-    fontWeight: 600,
-    color: '#93c5fd',
+    flexDirection: 'column',
+    gap: 11,
+    fontSize: 13.5,
+    fontWeight: 500,
+    color: '#eff6ff',
   },
-  body: {
-    padding: '20px 24px 24px',
+  checkItem: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 8,
+  },
+  rightPanel: {
+    padding: '28px 24px 24px',
+    background: '#ffffff',
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'center',
   },
   form: {
     display: 'flex',
     flexDirection: 'column',
-    gap: 12,
-  },
-  row2: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-    gap: 12,
-  },
-  field: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: 5,
-  },
-  label: {
-    fontSize: 12.5,
-    fontWeight: 600,
-    color: '#334155',
+    gap: 11,
   },
   input: {
     width: '100%',
-    padding: '10px 12px',
-    borderRadius: 10,
+    padding: '11px 13px',
+    borderRadius: 8,
     border: '1.5px solid #e2e8f0',
-    fontSize: 13.5,
+    fontSize: 13,
     color: '#0f172a',
+    background: '#ffffff',
+    outline: 'none',
+  },
+  phoneGroup: {
+    display: 'flex',
+    alignItems: 'center',
+    border: '1.5px solid #e2e8f0',
+    borderRadius: 8,
+    overflow: 'hidden',
+    background: '#ffffff',
+  },
+  phonePrefix: {
+    padding: '11px 12px',
+    fontSize: 12.5,
+    fontWeight: 700,
+    color: '#334155',
     background: '#f8fafc',
+    borderRight: '1px solid #e2e8f0',
+    whiteSpace: 'nowrap',
+  },
+  phoneInput: {
+    flex: 1,
+    padding: '11px 13px',
+    border: 'none',
+    fontSize: 13,
+    color: '#0f172a',
+    background: '#ffffff',
+    outline: 'none',
+  },
+  select: {
+    width: '100%',
+    padding: '11px 12px',
+    borderRadius: 8,
+    border: '1.5px solid #e2e8f0',
+    fontSize: 13,
+    fontWeight: 500,
+    color: '#1e293b',
+    background: '#ffffff',
     outline: 'none',
   },
   submitBtn: {
-    marginTop: 6,
+    marginTop: 4,
     width: '100%',
     padding: '12px 18px',
-    borderRadius: 10,
+    borderRadius: 8,
     border: 'none',
-    background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
+    background: '#c2410c',
     color: '#ffffff',
     fontSize: 14.5,
     fontWeight: 700,
     cursor: 'pointer',
-    boxShadow: '0 6px 16px rgba(37, 99, 235, 0.28)',
-  },
-  note: {
-    fontSize: 11.5,
-    color: '#64748b',
-    textAlign: 'center',
-    lineHeight: 1.45,
   },
   errorBox: {
     background: '#fef2f2',
@@ -364,20 +379,20 @@ const styles = {
     color: '#b91c1c',
     borderRadius: 8,
     padding: '8px 12px',
-    fontSize: 13,
+    fontSize: 12.5,
     fontWeight: 600,
   },
   successBox: {
     textAlign: 'center',
-    padding: '16px 8px',
+    padding: '20px 8px',
   },
   successIcon: {
-    width: 48,
-    height: 48,
+    width: 46,
+    height: 46,
     borderRadius: '50%',
     background: '#dcfce7',
     color: '#15803d',
-    fontSize: 24,
+    fontSize: 22,
     fontWeight: 800,
     display: 'inline-flex',
     alignItems: 'center',
@@ -391,9 +406,9 @@ const styles = {
     marginBottom: 8,
   },
   successText: {
-    fontSize: 14,
+    fontSize: 13.5,
     color: '#475569',
-    lineHeight: 1.6,
-    marginBottom: 18,
+    lineHeight: 1.55,
+    marginBottom: 16,
   },
 };
