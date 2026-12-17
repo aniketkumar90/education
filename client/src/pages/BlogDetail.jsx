@@ -788,9 +788,14 @@ export default function BlogDetail() {
                 justifyContent: 'space-between',
                 gap: 10,
               }}>
-                <span style={{ fontSize: 13.5, fontWeight: 700, color: '#0e233d' }}>
-                  Confused about Admission Guidance, Fees &amp; Eligibility?
-                </span>
+                <div>
+                  <div style={{ fontSize: 13.5, fontWeight: 700, color: '#0e233d' }}>
+                    Confused about Admission Guidance, Fees &amp; Eligibility?
+                  </div>
+                  <div style={{ fontSize: 12.5, fontWeight: 600, color: '#2563eb', marginTop: 2 }}>
+                    Don&apos;t worry, talk to our expert for free.
+                  </div>
+                </div>
                 <button
                   type="button"
                   onClick={() => openCounsellingModal({ source: `Blog Inline Banner: ${blog.slug || ''}` })}
