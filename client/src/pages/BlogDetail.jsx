@@ -789,11 +789,25 @@ export default function BlogDetail() {
                 gap: 10,
               }}>
                 <span style={{ fontSize: 13.5, fontWeight: 700, color: '#0e233d' }}>
-                  🎓 Confused about fees, eligibility, or ABC/DEB-ID? Get a Free 1-on-1 Expert Callback
+                  Need Admission Guidance, Fees &amp; Eligibility Details?
                 </span>
-                <span style={{ fontSize: 11.5, fontWeight: 700, color: '#1d4ed8', background: '#dbeafe', padding: '3px 10px', borderRadius: 999 }}>
-                  100% Free Guidance
-                </span>
+                <button
+                  type="button"
+                  onClick={() => openCounsellingModal({ source: `Blog Inline Banner: ${blog.slug || ''}` })}
+                  style={{
+                    fontSize: 12.5,
+                    fontWeight: 700,
+                    color: '#ffffff',
+                    background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
+                    border: 'none',
+                    padding: '7px 14px',
+                    borderRadius: 999,
+                    cursor: 'pointer',
+                    boxShadow: '0 2px 8px rgba(37, 99, 235, 0.25)',
+                  }}
+                >
+                  Free Counselling →
+                </button>
               </div>
               <ApplicationFormCard
                 appForm={appForm}
