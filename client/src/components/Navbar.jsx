@@ -117,16 +117,6 @@ export default function Navbar({ user, setUser }) {
           </Link>
 
           {/* Courses */}
-          <button
-            type="button"
-            style={styles.mobileCounsellingBtn}
-            onClick={() => {
-              setMenuOpen(false);
-              openCounsellingModal({ source: 'Mobile Menu Counselling' });
-            }}
-          >
-            🎓 Book Free Counselling →
-          </button>
           <Link
             to="/?category=Courses"
             style={{
@@ -356,6 +346,7 @@ const styles = {
     color: '#334155',
     textDecoration: 'none',
     padding: '8px 2px',
+    whiteSpace: 'nowrap',
     transition: 'color 0.15s ease',
   },
   navLinkActive: {
@@ -488,6 +479,8 @@ const styles = {
     textDecoration: 'none',
     boxShadow: '0 2px 8px rgba(188, 143, 143, 0.35)',
     transition: 'all 0.2s ease',
+    whiteSpace: 'nowrap',
+    flexShrink: 0,
   },
   hamburger: {
     display: 'none',
