@@ -789,7 +789,7 @@ export default function BlogDetail() {
                 gap: 10,
               }}>
                 <span style={{ fontSize: 13.5, fontWeight: 700, color: '#0e233d' }}>
-                  Need Admission Guidance, Fees &amp; Eligibility Details?
+                  Confused about Admission Guidance, Fees &amp; Eligibility?
                 </span>
                 <button
                   type="button"
