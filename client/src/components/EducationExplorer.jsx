@@ -69,7 +69,6 @@ export default function EducationExplorer() {
               className="edu-stream-card"
               style={styles.streamCard}
             >
-              <span style={styles.streamIcon}>{item.icon}</span>
               <span style={styles.streamLabel}>{item.label}</span>
             </button>
           ))}
@@ -191,13 +190,11 @@ const styles = {
     cursor: 'pointer',
     transition: 'all 0.2s ease',
   },
-  streamIcon: {
-    fontSize: 17,
-  },
   streamLabel: {
     fontSize: 13.5,
     fontWeight: 700,
     color: '#0f172a',
+    whiteSpace: 'nowrap',
   },
   finderCard: {
     background: 'linear-gradient(135deg, #0e233d 0%, #1e3a8a 100%)',
