@@ -354,52 +354,86 @@ app.get(['/blog/:slug', '/blogs/:slug'], ensureDbConnected, async (req, res, nex
       (new Date(effectiveModified).getTime() - new Date(publishDate).getTime() > 24 * 60 * 60 * 1000)
     );
 
+    const faqEntities = [];
+    if (blog.content) {
+      const pMatches = blog.content.match(/<p\b[^>]*>[\s\S]*?<\/p>/gi) || [];
+      for (const pHtml of pMatches) {
+        const plain = pHtml
+          .replace(/<br\s*\/?>/gi, ' ')
+          .replace(/<[^>]+>/g, ' ')
+          .replace(/&amp;/gi, '&')
+          .replace(/&nbsp;/gi, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+        const m = plain.match(/^Q:\s*(.+?)\s*Ans\s*:\s*(.+)$/i);
+        if (m && m[1] && m[2]) {
+          faqEntities.push({
+            '@type': 'Question',
+            name: m[1].trim(),
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: m[2].trim(),
+            },
+          });
+        }
+      }
+    }
+
+    const graphItems = [
+      {
+        '@type': 'Article',
+        headline: blog.title,
+        description: description,
+        image: coverUrl,
+        author: { '@type': 'Person', name: authorName },
+        publisher: {
+          '@type': 'Organization',
+          name: 'DLEducationConnect',
+          logo: { '@type': 'ImageObject', url: `${siteUrl}/logo-512.png` },
+        },
+        datePublished: pubIso,
+        dateModified: modIso,
+        mainEntityOfPage: { '@type': 'WebPage', '@id': blogUrl },
+        url: blogUrl,
+        keywords: keywords,
+        articleSection: blog.category || 'Education',
+        inLanguage: 'en-IN',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: `${siteUrl}/`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'All Articles',
+            item: `${siteUrl}/blogs`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: blog.title,
+            item: blogUrl,
+          },
+        ],
+      },
+    ];
+
+    if (faqEntities.length > 0) {
+      graphItems.push({
+        '@type': 'FAQPage',
+        mainEntity: faqEntities.slice(0, 15),
+      });
+    }
+
     const jsonLd = JSON.stringify({
       '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'Article',
-          headline: blog.title,
-          description: description,
-          image: coverUrl,
-          author: { '@type': 'Person', name: authorName },
-          publisher: {
-            '@type': 'Organization',
-            name: 'DLEducationConnect',
-            logo: { '@type': 'ImageObject', url: `${siteUrl}/logo-512.png` },
-          },
-          datePublished: pubIso,
-          dateModified: modIso,
-          mainEntityOfPage: { '@type': 'WebPage', '@id': blogUrl },
-          url: blogUrl,
-          keywords: keywords,
-          articleSection: blog.category || 'Education',
-          inLanguage: 'en-IN',
-        },
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Home',
-              item: `${siteUrl}/`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'All Articles',
-              item: `${siteUrl}/blogs`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 3,
-              name: blog.title,
-              item: blogUrl,
-            },
-          ],
-        },
-      ],
+      '@graph': graphItems,
     });
 
     // Fetch related/recent published blogs for internal link equity
@@ -497,10 +531,13 @@ app.get(['/blog/:slug', '/blogs/:slug'], ensureDbConnected, async (req, res, nex
       articleModifiedTime: modIso,
     });
 
+    const isDraftPreview = blog.status !== 'Published' && !blog.published;
+    const robotsTag = isDraftPreview ? '  <meta name="robots" content="noindex, nofollow">\n' : '';
+
     // Inject sanitized window.__INITIAL_BLOG__ so client hydrates instantaneously without refetching
     finalHtml = finalHtml.replace(
       '</head>',
-      `  <script>window.__INITIAL_BLOG__ = ${JSON.stringify(sanitizedBlog)};</script>\n</head>`
+      `${robotsTag}  <script>window.__INITIAL_BLOG__ = ${JSON.stringify(sanitizedBlog)};</script>\n</head>`
     );
 
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
@@ -740,8 +777,15 @@ app.get(['/sitemap.xml', '/api/sitemap.xml'], async (req, res) => {
       .sort({ updatedDate: -1, updatedAt: -1, createdAt: -1 })
       .lean();
 
+    const formatISTLastmod = (dateInput) => {
+      const d = dateInput ? new Date(dateInput) : new Date();
+      const valid = isNaN(d.getTime()) ? new Date() : d;
+      const istMs = valid.getTime() + 330 * 60 * 1000;
+      return `${new Date(istMs).toISOString().slice(0, 19)}+05:30`;
+    };
+
     const siteUrl = 'https://dleducationconnect.in';
-    const today = new Date().toISOString().split('T')[0];
+    const today = formatISTLastmod(new Date());
 
     const staticPages = [
       { url: `${siteUrl}/`, priority: '1.0', changefreq: 'daily', lastmod: today },
@@ -757,9 +801,7 @@ app.get(['/sitemap.xml', '/api/sitemap.xml'], async (req, res) => {
         url: `${siteUrl}/blog/${b.slug || b._id}`,
         priority: '0.8',
         changefreq: 'weekly',
-        lastmod: effectiveDate
-          ? new Date(effectiveDate).toISOString().split('T')[0]
-          : today,
+        lastmod: effectiveDate ? formatISTLastmod(effectiveDate) : today,
         imageUrl: coverUrl,
         title: (b.title || '').replace(/[<>&'"]/g, ''),
       };
