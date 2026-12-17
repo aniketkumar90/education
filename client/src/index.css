@@ -34,6 +34,11 @@
   padding: 0;
 }
 
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
 body {
   font-family: var(--font);
   color: var(--text);
@@ -78,6 +83,9 @@ input, textarea, select {
   grid-template-columns: 1fr 340px;
   gap: 36px;
   align-items: start;
+}
+.main-two-col > * {
+  min-width: 0;
 }
 
 @media (max-width: 960px) {
@@ -273,7 +281,12 @@ input, textarea, select {
   margin-bottom: 18px;
 }
 
-.rich-blog-body {
+.rich-blog-html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body {
   color: #111827;
   font-size: 16px;
   line-height: 1.8;
@@ -509,7 +522,12 @@ input, textarea, select {
    ══════════════════════════════════════════════════════ */
 
 /* ── Global Touch & Viewport Safeguards ────────────── */
-html, body {
+html, html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body {
   max-width: 100vw;
   overflow-x: hidden;
 }

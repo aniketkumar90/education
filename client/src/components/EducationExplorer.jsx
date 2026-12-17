@@ -174,7 +174,7 @@ const styles = {
   },
   streamGrid: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(115px, 1fr))',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 96px), 1fr))',
     gap: 10,
     marginBottom: 26,
   },
@@ -199,13 +199,14 @@ const styles = {
   finderCard: {
     background: 'linear-gradient(135deg, #0e233d 0%, #1e3a8a 100%)',
     borderRadius: 18,
-    padding: '24px 26px',
+    padding: '22px 20px',
     color: '#ffffff',
     display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
-    gap: 24,
+    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+    gap: 20,
     alignItems: 'center',
     boxShadow: '0 14px 30px rgba(15, 23, 42, 0.14)',
+    overflow: 'hidden',
   },
   finderLeft: {
     display: 'flex',
@@ -240,7 +241,7 @@ const styles = {
   },
   finderControls: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))',
     gap: 10,
   },
   controlGroup: {

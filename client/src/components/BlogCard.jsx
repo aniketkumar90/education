@@ -156,7 +156,7 @@ const styles = {
   },
   imageWrap: {
     width: '100%',
-    height: 195,
+    aspectRatio: '16 / 9',
     overflow: 'hidden',
     backgroundColor: '#f1f5f9',
     position: 'relative',
@@ -165,6 +165,7 @@ const styles = {
     width: '100%',
     height: '100%',
     objectFit: 'cover',
+    objectPosition: 'center center',
     display: 'block',
     transition: 'transform 0.4s ease',
   },
