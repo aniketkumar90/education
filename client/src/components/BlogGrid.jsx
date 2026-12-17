@@ -223,9 +223,9 @@ const styles = {
     fontFamily: 'inherit',
   },
   filterBtnActive: {
-    background: '#bc8f8f',
+    background: '#1e3a8a',
     color: '#ffffff',
-    borderColor: '#bc8f8f',
+    borderColor: '#1e3a8a',
     boxShadow: '0 2px 8px rgba(188, 143, 143, 0.35)',
     fontWeight: 600,
   },
@@ -285,8 +285,8 @@ const styles = {
     transition: 'all 0.15s',
   },
   pageBtnActive: {
-    background: '#bc8f8f',
+    background: '#1e3a8a',
     color: '#ffffff',
-    borderColor: '#bc8f8f',
+    borderColor: '#1e3a8a',
   },
 };

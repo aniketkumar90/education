@@ -777,22 +777,23 @@ export default function BlogDetail() {
             {/* 2. In-Article Exact Application Form (matching user screenshot) */}
             <div id="in-article-form" style={{ width: '100%', margin: '24px 0 30px 0' }}>
               <div style={{
-                background: 'linear-gradient(90deg, #eff6ff 0%, #f8fafc 100%)',
-                border: '1px solid #bfdbfe',
-                borderRadius: 12,
-                padding: '12px 16px',
-                marginBottom: 14,
+                background: 'linear-gradient(135deg, #0e233d 0%, #1e3a8a 100%)',
+                border: '1px solid #1e40af',
+                borderRadius: 14,
+                padding: '16px 20px',
+                marginBottom: 16,
                 display: 'flex',
                 flexWrap: 'wrap',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                gap: 10,
+                gap: 12,
+                boxShadow: '0 8px 20px rgba(14, 35, 61, 0.16)',
               }}>
                 <div>
-                  <div style={{ fontSize: 13.5, fontWeight: 700, color: '#0e233d' }}>
+                  <div style={{ fontSize: 14.5, fontWeight: 800, color: '#ffffff' }}>
                     Confused about Admission Guidance, Fees &amp; Eligibility?
                   </div>
-                  <div style={{ fontSize: 12.5, fontWeight: 600, color: '#2563eb', marginTop: 2 }}>
+                  <div style={{ fontSize: 12.5, fontWeight: 600, color: '#93c5fd', marginTop: 3 }}>
                     Don&apos;t worry, talk to our expert for free.
                   </div>
                 </div>
@@ -800,15 +801,16 @@ export default function BlogDetail() {
                   type="button"
                   onClick={() => openCounsellingModal({ source: `Blog Inline Banner: ${blog.slug || ''}` })}
                   style={{
-                    fontSize: 12.5,
-                    fontWeight: 700,
-                    color: '#ffffff',
-                    background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
+                    fontSize: 13,
+                    fontWeight: 800,
+                    color: '#0f172a',
+                    background: '#f59e0b',
                     border: 'none',
-                    padding: '7px 14px',
+                    padding: '9px 18px',
                     borderRadius: 999,
                     cursor: 'pointer',
-                    boxShadow: '0 2px 8px rgba(37, 99, 235, 0.25)',
+                    boxShadow: '0 4px 12px rgba(245, 158, 11, 0.35)',
+                    whiteSpace: 'nowrap',
                   }}
                 >
                   Free Counselling →
@@ -1228,13 +1230,13 @@ const styles = {
   // Exact Application Form Widget Styles matching Home page Sidebar
   appCard: {
     background: '#ffffff',
-    border: '1.5px solid #bc8f8f',
+    border: '1.5px solid #1e3a8a',
     borderRadius: 8,
     overflow: 'hidden',
     boxShadow: '0 8px 24px rgba(188, 143, 143, 0.15)',
   },
   appHeader: {
-    background: 'linear-gradient(135deg, #bc8f8f 0%, #9e6969 100%)',
+    background: 'linear-gradient(135deg, #0e233d 0%, #1e3a8a 100%)',
     padding: '16px 18px',
     textAlign: 'center',
     color: '#ffffff',
@@ -1332,7 +1334,7 @@ const styles = {
     width: '100%',
     height: 44,
     marginTop: 4,
-    background: '#bc8f8f',
+    background: '#1e3a8a',
     color: '#ffffff',
     border: 'none',
     borderRadius: 6,
@@ -1345,8 +1347,8 @@ const styles = {
   },
   appFooterAccent: {
     height: 24,
-    background: '#fdf7f7',
-    borderTop: '1px solid #edd3d3',
+    background: '#eff6ff',
+    borderTop: '1px solid #bfdbfe',
   },
   appSuccess: {
     padding: '24px 16px',
@@ -1356,7 +1358,7 @@ const styles = {
     border: '1px solid #bbf7d0',
   },
   newAppBtn: {
-    background: '#bc8f8f',
+    background: '#1e3a8a',
     color: '#ffffff',
     border: 'none',
     padding: '8px 18px',

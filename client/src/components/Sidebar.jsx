@@ -319,7 +319,7 @@ const styles = {
   },
   titleBar: {
     display: 'inline-block', width: 4, height: 18,
-    background: '#bc8f8f', borderRadius: 2, flexShrink: 0,
+    background: '#1e3a8a', borderRadius: 2, flexShrink: 0,
   },
   catGrid: {
     display: 'flex', flexWrap: 'wrap', gap: 8,
@@ -327,12 +327,12 @@ const styles = {
   catChip: {
     padding: '5px 14px',
     borderRadius: 20,
-    background: '#fdf7f7',
-    color: '#9e6969',
+    background: '#eff6ff',
+    color: '#1e40af',
     fontSize: 12.5, fontWeight: 600,
     textDecoration: 'none',
     transition: 'all 0.2s ease',
-    border: '1.5px solid #edd3d3',
+    border: '1.5px solid #bfdbfe',
   },
   divider: { height: 1, background: 'var(--border)' },
   latestList: { listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 14 },
@@ -361,11 +361,11 @@ const styles = {
     borderRadius: 14,
     overflow: 'hidden',
     boxShadow: '0 8px 24px rgba(188, 143, 143, 0.12)',
-    border: '1px solid #edd3d3',
+    border: '1px solid #bfdbfe',
     background: '#ffffff',
   },
   appHeader: {
-    background: 'linear-gradient(135deg, #bc8f8f 0%, #9e6969 100%)',
+    background: 'linear-gradient(135deg, #0e233d 0%, #1e3a8a 100%)',
     padding: '20px 16px 16px 16px',
     textAlign: 'center',
   },
@@ -463,7 +463,7 @@ const styles = {
     width: '100%',
     height: 44,
     marginTop: 4,
-    background: '#bc8f8f',
+    background: '#1e3a8a',
     color: '#ffffff',
     border: 'none',
     borderRadius: 6,
@@ -476,8 +476,8 @@ const styles = {
   },
   appFooterAccent: {
     height: 24,
-    background: '#fdf7f7',
-    borderTop: '1px solid #edd3d3',
+    background: '#eff6ff',
+    borderTop: '1px solid #bfdbfe',
   },
   appSuccess: {
     padding: '24px 16px',
@@ -488,7 +488,7 @@ const styles = {
   },
   newAppBtn: {
     padding: '8px 16px',
-    background: '#bc8f8f',
+    background: '#1e3a8a',
     color: '#ffffff',
     border: 'none',
     borderRadius: 6,

@@ -221,7 +221,7 @@ const styles = {
   brandSub: {
     fontSize: 10,
     fontWeight: 700,
-    color: '#bc8f8f',
+    color: '#60a5fa',
     letterSpacing: '2.5px',
   },
   tagline: {
@@ -280,7 +280,7 @@ const styles = {
     width: 32,
     height: 32,
     borderRadius: '50%',
-    background: '#bc8f8f',
+    background: '#2563eb',
     border: 'none',
     color: '#ffffff',
     cursor: 'pointer',
@@ -334,7 +334,7 @@ const styles = {
     width: 46,
     height: 46,
     borderRadius: '50%',
-    background: '#bc8f8f',
+    background: '#2563eb',
     border: 'none',
     color: '#ffffff',
     display: 'flex',

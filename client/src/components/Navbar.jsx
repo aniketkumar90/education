@@ -272,7 +272,7 @@ export default function Navbar({ user, setUser }) {
           </button>
           <Link
             to="/?category=Courses"
-            style={{ ...styles.mobileLink, color: '#bc8f8f', fontWeight: 700 }}
+            style={{ ...styles.mobileLink, color: '#1e40af', fontWeight: 700 }}
             onClick={() => setMenuOpen(false)}
           >
             Explore Courses →
@@ -350,7 +350,7 @@ const styles = {
     transition: 'color 0.15s ease',
   },
   navLinkActive: {
-    color: '#bc8f8f',
+    color: '#1e40af',
     fontWeight: 600,
   },
   activeBar: {
@@ -361,7 +361,7 @@ const styles = {
     width: 22,
     height: 2.5,
     borderRadius: 2,
-    backgroundColor: '#bc8f8f',
+    backgroundColor: '#1e40af',
   },
   adminBadge: {
     fontSize: 12.5,
@@ -428,7 +428,7 @@ const styles = {
     background: 'transparent',
   },
   dropdownBtn: {
-    background: '#bc8f8f',
+    background: '#0e233d',
     color: '#ffffff',
     border: 'none',
     borderRadius: 20,
@@ -470,7 +470,7 @@ const styles = {
     display: 'inline-flex',
     alignItems: 'center',
     gap: 8,
-    background: '#bc8f8f',
+    background: '#0e233d',
     color: '#ffffff',
     fontSize: 13.5,
     fontWeight: 600,

@@ -25,7 +25,7 @@ export default function Hero() {
               height="16"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="#bc8f8f"
+              stroke="#1e40af"
               strokeWidth="2.2"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -155,9 +155,9 @@ const styles = {
   badge: {
     display: 'inline-flex',
     alignItems: 'center',
-    background: '#fdf7f7',
-    border: '1px solid #edd3d3',
-    color: '#9e6969',
+    background: '#eff6ff',
+    border: '1px solid #bfdbfe',
+    color: '#1e40af',
     borderRadius: 20,
     padding: '6px 14px',
     fontSize: 13,
@@ -208,7 +208,7 @@ const styles = {
     background: 'transparent',
   },
   searchBtn: {
-    background: '#bc8f8f',
+    background: '#0e233d',
     color: '#ffffff',
     border: 'none',
     borderRadius: 9999,
