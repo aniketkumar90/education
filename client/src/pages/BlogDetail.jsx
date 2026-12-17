@@ -746,7 +746,7 @@ export default function BlogDetail() {
                         fontWeight: 600,
                       }}
                     >
-                      ✓ Fact-Checked &amp; UGC-DEB Verified
+                      ✓ Checked and Verified by Expert
                     </span>
                   </div>
                 );
