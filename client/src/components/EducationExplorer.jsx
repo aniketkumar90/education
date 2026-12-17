@@ -80,9 +80,6 @@ export default function EducationExplorer() {
           <div style={styles.finderLeft}>
             <span style={styles.finderBadge}>COURSE MATCHER</span>
             <h3 style={styles.finderTitle}>Find the Right Course for You</h3>
-            <p style={styles.finderDesc}>
-              Pick your qualification and interest to get a free 1-on-1 counselling call.
-            </p>
           </div>
 
           <div style={styles.finderRight}>
@@ -230,15 +227,10 @@ const styles = {
     color: '#bfdbfe',
   },
   finderTitle: {
-    fontSize: 20,
+    fontSize: 'clamp(21px, 2.4vw, 25px)',
     fontWeight: 800,
-    lineHeight: 1.3,
+    lineHeight: 1.28,
     color: '#ffffff',
-  },
-  finderDesc: {
-    fontSize: 13.5,
-    lineHeight: 1.55,
-    color: '#cbd5e1',
   },
   finderRight: {
     background: 'rgba(255, 255, 255, 0.08)',
